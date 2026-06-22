@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OcppLearning.Tests/OcppLearning.Tests.csproj" />
+  <Project Path="OcppLearning/OcppLearning.csproj" />
+</Solution>
