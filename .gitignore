@@ -1,0 +1,27 @@
+# .NET build output
+bin/
+obj/
+
+# Angular build artifacts copied into the API's static root (built by `ng build`)
+OcppLearning/wwwroot/*
+!OcppLearning/wwwroot/.gitkeep
+
+# Angular dev artifacts (web/ has its own .gitignore too, but be safe)
+web/dist/
+web/node_modules/
+web/.angular/
+
+# Local SQLite database files (created at runtime; not source)
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / editor / local tooling
+.vs/
+.idea/
+.claude/
+*.user
+
+# OS noise
+.DS_Store
+Thumbs.db
