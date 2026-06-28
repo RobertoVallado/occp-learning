@@ -1,0 +1,20 @@
+<header class="topbar">
+  <span class="brand">
+    <span class="bolt">⚡</span>
+    <span>OCPP <strong>Central System</strong></span>
+  </span>
+  <span class="subtitle">OCPP 1.6-J · .NET + LiteDB (NoSQL) · Angular</span>
+</header>
+
+<nav class="tabs">
+  <button [class.active]="tab() === 'simulator'" (click)="setTab('simulator')">① Simulator</button>
+  <button [class.active]="tab() === 'dashboard'" (click)="setTab('dashboard')">② Dashboard</button>
+  <button [class.active]="tab() === 'nosql'" (click)="setTab('nosql')">③ NoSQL storage</button>
+</nav>
+
+<main class="content">
+  <!-- All tabs stay mounted; we toggle visibility so the WebSocket / pollers keep running. -->
+  <div [hidden]="tab() !== 'simulator'"><app-simulator /></div>
+  <div [hidden]="tab() !== 'dashboard'"><app-dashboard /></div>
+  <div [hidden]="tab() !== 'nosql'"><app-nosql /></div>
+</main>

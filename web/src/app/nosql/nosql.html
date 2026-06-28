@@ -1,0 +1,29 @@
+<p class="intro">
+  This is how the data is actually stored - as <strong>documents</strong> in a NoSQL collection
+  (LiteDB here; the same shape you'd put in MongoDB or DynamoDB). Note the
+  <em>embedded</em> arrays: a charge point owns its connectors, and a transaction owns its meter
+  values - no joins, one document per aggregate.
+</p>
+
+<div class="collections">
+  <section class="card coll">
+    <h2 class="section-title">collection: chargePoints <span class="count">{{ chargePoints().length }}</span></h2>
+    @for (doc of chargePoints(); track $index) {
+      <pre class="doc">{{ pretty(doc) }}</pre>
+    } @empty { <p class="muted">empty</p> }
+  </section>
+
+  <section class="card coll">
+    <h2 class="section-title">collection: transactions <span class="count">{{ transactions().length }}</span></h2>
+    @for (doc of transactions(); track $index) {
+      <pre class="doc">{{ pretty(doc) }}</pre>
+    } @empty { <p class="muted">empty</p> }
+  </section>
+
+  <section class="card coll">
+    <h2 class="section-title">collection: messageLog <span class="count">{{ messageLog().length }} (latest)</span></h2>
+    @for (doc of messageLog(); track $index) {
+      <pre class="doc small">{{ pretty(doc) }}</pre>
+    } @empty { <p class="muted">empty</p> }
+  </section>
+</div>

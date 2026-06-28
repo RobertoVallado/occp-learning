@@ -1,0 +1,67 @@
+<div class="sim">
+  <!-- Connection settings -->
+  <div class="card panel">
+    <h2 class="section-title">Charge point</h2>
+    <div class="fields">
+      <label>WebSocket base
+        <input [(ngModel)]="wsBase" [disabled]="connected()" />
+      </label>
+      <label>Charge point id
+        <input [(ngModel)]="chargePointId" [disabled]="connected()" />
+      </label>
+      <label>idTag (RFID)
+        <input [(ngModel)]="idTag" />
+      </label>
+      <label>Connector
+        <input type="number" [(ngModel)]="connectorId" />
+      </label>
+    </div>
+    <div class="conn-row">
+      @if (!connected()) {
+        <button class="btn primary" (click)="connect()">Connect</button>
+      } @else {
+        <span class="badge on"><span class="dot"></span>Connected</span>
+        <button class="btn" (click)="disconnect()">Disconnect</button>
+        @if (transactionId() !== null) {
+          <span class="badge info">active tx #{{ transactionId() }}</span>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- OCPP actions -->
+  <div class="card panel">
+    <h2 class="section-title">Send OCPP messages</h2>
+    <div class="actions" [class.disabled]="!connected()">
+      <button class="btn" (click)="bootNotification()" [disabled]="!connected()">BootNotification</button>
+      <button class="btn" (click)="heartbeat()" [disabled]="!connected()">Heartbeat</button>
+      <button class="btn" (click)="statusNotification('Available')" [disabled]="!connected()">Status: Available</button>
+      <button class="btn" (click)="statusNotification('Charging')" [disabled]="!connected()">Status: Charging</button>
+      <button class="btn" (click)="authorize()" [disabled]="!connected()">Authorize</button>
+      <button class="btn" (click)="startTransaction()" [disabled]="!connected()">StartTransaction</button>
+      <button class="btn" (click)="meterValues()" [disabled]="!connected() || transactionId() === null">MeterValues +250Wh</button>
+      <button class="btn" (click)="stopTransaction()" [disabled]="!connected() || transactionId() === null">StopTransaction</button>
+      <button class="btn" (click)="dataTransfer()" [disabled]="!connected()">DataTransfer</button>
+    </div>
+    <p class="hint">Tip: Connect → BootNotification fires automatically → Authorize → StartTransaction → MeterValues a few times → StopTransaction. Watch the Dashboard and NoSQL tabs update.</p>
+  </div>
+
+  <!-- Frame log -->
+  <div class="card panel">
+    <div class="log-head">
+      <h2 class="section-title">Frames</h2>
+      <button class="btn small" (click)="clearLog()">Clear</button>
+    </div>
+    <div class="log">
+      @for (l of log(); track $index) {
+        <div class="line {{ l.dir }} {{ l.kind }}">
+          <span class="t">{{ l.time }}</span>
+          <span class="arrow">{{ l.dir === 'sent' ? '▲' : l.dir === 'recv' ? '▼' : '·' }}</span>
+          <span class="text">{{ l.text }}</span>
+        </div>
+      } @empty {
+        <div class="muted">No frames yet - click Connect.</div>
+      }
+    </div>
+  </div>
+</div>

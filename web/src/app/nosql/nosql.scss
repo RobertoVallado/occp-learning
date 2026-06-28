@@ -1,0 +1,47 @@
+:host { display: block; }
+.muted { color: var(--muted); }
+
+.intro {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem;
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.intro strong { color: var(--text); }
+.intro em { color: var(--accent); font-style: normal; }
+
+.collections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.coll { padding: 1.1rem 1.25rem; }
+.coll:last-child { grid-column: 1 / -1; } /* messageLog spans full width */
+
+.count {
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.doc {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  margin: 0 0 0.75rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #cfe3f7;
+  overflow-x: auto;
+  white-space: pre;
+}
+.doc.small { font-size: 0.72rem; }
+
+@media (max-width: 900px) {
+  .collections { grid-template-columns: 1fr; }
+}
