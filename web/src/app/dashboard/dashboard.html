@@ -1,0 +1,98 @@
+<!-- Summary stat cards -->
+<section class="stats">
+  <div class="card stat">
+    <span class="label">Charge points</span>
+    <span class="value">{{ summary()?.chargePoints ?? 0 }}</span>
+  </div>
+  <div class="card stat">
+    <span class="label">Online now</span>
+    <span class="value green">{{ summary()?.online ?? 0 }}</span>
+  </div>
+  <div class="card stat">
+    <span class="label">Active sessions</span>
+    <span class="value accent">{{ summary()?.activeTransactions ?? 0 }}</span>
+  </div>
+  <div class="card stat">
+    <span class="label">Total energy</span>
+    <span class="value">{{ kWh(summary()?.totalEnergyWh) | number: '1.0-2' }} <small>kWh</small></span>
+  </div>
+</section>
+
+<!-- Charge point tiles -->
+<h2 class="section-title">Charge points</h2>
+<section class="tiles">
+  @for (cp of chargePoints(); track cp.id) {
+    <div class="card tile">
+      <div class="tile-head">
+        <span class="cp-id">{{ cp.id }}</span>
+        <span class="badge" [class.on]="cp.online" [class.off]="!cp.online">
+          <span class="dot"></span>{{ cp.online ? 'Online' : 'Offline' }}
+        </span>
+      </div>
+      <div class="cp-meta">{{ cp.vendor || 'Unknown vendor' }} · {{ cp.model || '-' }}</div>
+
+      <div class="connectors">
+        @for (c of cp.connectors; track c.connectorId) {
+          <span class="badge" [class]="connectorClass(c.status)">
+            <span class="dot"></span>#{{ c.connectorId }} {{ c.status }}
+          </span>
+        } @empty {
+          <span class="cp-meta">No connector status yet</span>
+        }
+      </div>
+
+      <div class="cp-foot">last seen {{ cp.lastSeenAt | date: 'HH:mm:ss' }}</div>
+    </div>
+  } @empty {
+    <div class="card empty">No charge points yet - connect a simulator to <code>/ocpp/CP001</code>.</div>
+  }
+</section>
+
+<div class="two-col">
+  <!-- Recent transactions -->
+  <div class="card panel">
+    <h2 class="section-title">Recent transactions</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Charge point</th><th>Tag</th><th>Started</th><th>Energy</th><th>State</th></tr>
+      </thead>
+      <tbody>
+        @for (t of transactions(); track t.id) {
+          <tr>
+            <td>{{ t.id }}</td>
+            <td>{{ t.chargePointId }} <span class="muted">/{{ t.connectorId }}</span></td>
+            <td>{{ t.idTag || '-' }}</td>
+            <td>{{ t.startedAt | date: 'MMM d, HH:mm' }}</td>
+            <td>{{ kWh(t.energyWh) | number: '1.0-2' }} kWh</td>
+            <td>
+              <span class="badge" [class.warn]="t.active" [class.off]="!t.active">
+                {{ t.active ? 'Active' : 'Done' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="muted">No transactions yet.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Live OCPP message log -->
+  <div class="card panel">
+    <h2 class="section-title">Live OCPP log</h2>
+    <div class="log">
+      @for (l of messages(); track l.id) {
+        <div class="log-row">
+          <span class="badge" [class]="logClass(l)">
+            {{ l.direction === 'In' ? '▼' : '▲' }} {{ typeLabel(l.messageType) }}
+          </span>
+          <span class="log-action">{{ l.action || '·' }}</span>
+          <span class="log-cp muted">{{ l.chargePointId }}</span>
+          <span class="log-time muted">{{ l.timestamp | date: 'HH:mm:ss' }}</span>
+        </div>
+      } @empty {
+        <div class="muted">Waiting for traffic…</div>
+      }
+    </div>
+  </div>
+</div>
