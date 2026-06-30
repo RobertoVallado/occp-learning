@@ -98,6 +98,20 @@ dotnet test
 | `GET /api/db/transactions`| **raw** transaction documents (embedded meter values)|
 | `GET /api/db/messageLog`  | **raw** audit documents                             |
 
+## Screenshots
+
+### Simulator
+![Alt text](screenshots/simulator_1.png?raw=true "Simulator screen")
+![Alt text](screenshots/simulator_2.png?raw=true "Simulator screen 2")
+
+### Dashboard
+![Alt text](screenshots/dashboard_1.png?raw=true "Simulator screen")
+![Alt text](screenshots/dashboard_2.png?raw=true "Simulator screen 2")
+
+### Storage (No-SQL - LiteDB)
+![Alt text](screenshots/storage1.png?raw=true "Simulator screen")
+
+
 ## Learn more
 
 - [`docs/OCPP-1.6-primer.md`](docs/OCPP-1.6-primer.md) - the protocol, mapped to the code.
